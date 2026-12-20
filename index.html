@@ -65,7 +65,23 @@
     padding:9px 16px;min-height:40px;min-width:52px;
   }
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  @media (max-width:760px){ nav.links{display:none} .brand span{display:none} }
+  .menu-btn{display:none}
+  @media (max-width:760px){
+    .brand span{display:none}
+    .brand b{font-size:1.12rem}
+    .lang button{padding:8px 12px;min-width:44px}
+    .nav-in{flex-wrap:wrap;gap:10px;min-height:58px;padding-block:8px}
+    .menu-btn{
+      display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 12px;
+      border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);
+      font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;
+    }
+    .menu-btn .bars-ico{display:grid;gap:3.5px}
+    .menu-btn .bars-ico i{display:block;width:16px;height:2px;background:var(--ink);border-radius:2px}
+    nav.links{display:none;width:100%;order:4;grid-template-columns:1fr 1fr;gap:8px;padding:4px 0 10px}
+    header.nav.open nav.links{display:grid}
+    nav.links a{justify-content:center;border:1px solid var(--line);background:var(--surface);padding:10px 8px;font-size:.9rem}
+  }
 
   /* ---------- Hero ---------- */
   .hero{padding:clamp(38px,7vw,84px) 0 clamp(30px,5vw,56px);position:relative;overflow:hidden}
@@ -103,9 +119,20 @@
   .hero-name{margin:0;font-size:1.32rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
   .hero-tag{margin:6px 0 0;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-ink)}
   @media (max-width:560px){
-    .hero-id{gap:16px;margin-bottom:24px}
-    .portrait,.portrait img{width:112px;height:112px}
-    .hero-name{font-size:1.16rem}
+    .hero{padding:22px 0 30px}
+    .hero-id{gap:15px;margin-bottom:18px}
+    .portrait,.portrait img{width:86px;height:86px}
+    .portrait::before{transform:translate(6px,6px)}
+    .hero-name{font-size:1.08rem}
+    .hero-tag{font-size:.68rem;margin-top:4px}
+    .kicker{font-size:.7rem;letter-spacing:.1em;margin-bottom:12px;gap:9px}
+    .kicker::before{width:22px}
+    h1{font-size:2.18rem;margin-bottom:14px}
+    .lede{font-size:1rem;line-height:1.5;margin-bottom:18px}
+    .chips{gap:6px;margin-bottom:20px}
+    .chips li{font-size:.74rem;padding:5px 10px}
+    .cta-row{gap:8px}
+    .btn{min-height:44px;padding:10px 16px;font-size:.93rem}
   }
 
   .viz-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 14px}
@@ -146,8 +173,8 @@
   .lens .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink);font-weight:600}
   .lens p{color:var(--muted);margin:12px 0 18px}
   .lens ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .lens li{display:flex;gap:11px;align-items:flex-start;font-weight:500}
-  .lens li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--teal);flex:none;margin-top:9px}
+  .lens li{position:relative;padding-left:20px;font-weight:500}
+  .lens li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
   .lens.socio li::before{background:var(--coral);border-radius:50%}
   .times{align-self:center;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:3.2rem;color:var(--coral);line-height:1}
   .fusion-result{
@@ -160,8 +187,9 @@
   @media (max-width:640px){ .fusion-result{grid-template-columns:1fr} }
 
   /* Proof strip + experience */
-  .proof{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-  .proof div{min-width:110px}
+  .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .proof div{min-width:0}
+  @media (max-width:560px){ .proof{grid-template-columns:1fr 1fr;margin-top:24px} }
   .proof b{display:block;font-size:1.55rem;font-weight:900;letter-spacing:-.02em;line-height:1.05}
   .proof b em{font-style:normal;color:var(--coral)}
   .proof span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -171,9 +199,9 @@
   .job .when small{display:block;color:var(--muted);font-weight:500;margin-top:5px;text-transform:uppercase;letter-spacing:.07em;font-size:.72rem}
   .job h3{margin:0;font-size:clamp(1.3rem,2.5vw,1.75rem);letter-spacing:-.02em;line-height:1.18}
   .job h3 .co{color:var(--coral)}
-  .job ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);max-width:56em}
-  .job li{display:flex;gap:11px;align-items:flex-start}
-  .job li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--teal);flex:none;margin-top:9px}
+  .job ul:not(.tags){margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:var(--muted);max-width:56em}
+  .job ul:not(.tags) li{position:relative;padding-left:20px}
+  .job ul:not(.tags) li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--teal)}
   .job li b{color:var(--ink)}
   .job .tags{margin-top:16px}
   @media (max-width:760px){ .job{grid-template-columns:1fr;gap:6px} .job .when small{display:inline;margin-left:10px} }
@@ -200,7 +228,11 @@
   .metric.wide{grid-column:1/-1}
   .metric.wide b{color:var(--coral)}
   @media (max-width:820px){ .case{grid-template-columns:1fr} }
-  @media (max-width:520px){ .case-metrics{grid-template-columns:1fr} }
+  @media (max-width:520px){
+    .case-metrics{gap:10px}
+    .metric{padding:16px}
+    .metric b{font-size:1.95rem;margin-bottom:7px}
+  }
 
   /* Method */
   .method{border-top:1px solid var(--line)}
@@ -275,17 +307,17 @@
   .work a.ext:hover{text-decoration:underline}
 
   /* Team / closing */
-  .team-layout{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(28px,5vw,60px);align-items:start}
+  .team-layout{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:clamp(28px,5vw,60px);align-items:start}
   .full-photo{position:relative;margin:0}
   .full-photo::before{content:"";position:absolute;inset:0;border-radius:18px;border:2px solid var(--coral);transform:translate(10px,10px)}
   .full-photo img{
-    position:relative;display:block;width:100%;height:auto;border-radius:18px;
+    position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border-radius:18px;
     border:4px solid var(--surface);box-shadow:var(--shadow);background:#fff;
   }
   .team{display:grid;grid-template-columns:1fr;gap:clamp(24px,3.4vw,36px);padding-top:6px}
   @media (max-width:860px){
     .team-layout{grid-template-columns:1fr}
-    .full-photo{max-width:320px}
+    .full-photo{max-width:248px;margin-inline:auto}
   }
   .team article{border-top:3px solid var(--teal);padding-top:20px}
   .team article:nth-child(2){border-color:var(--coral)}
@@ -316,7 +348,8 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top"><b>Yvers Caruzo</b><span data-i18n="brandSub">Datos × Sociedad</span></a>
-    <nav class="links" aria-label="Principal">
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span class="bars-ico" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="menuBtn">Menú</span></button>
+    <nav class="links" id="navLinks" aria-label="Principal">
       <a href="#fusion" data-i18n="navFusion">La fusión</a>
       <a href="#trayectoria" data-i18n="navXp">Trayectoria</a>
       <a href="#casos" data-i18n="navCases">Casos</a>
@@ -438,17 +471,17 @@
       </div>
       <div class="xp">
         <article class="job">
-          <div class="when"><span data-i18n="job1When">2025 — Presente</span><small data-i18n="job1Sector">Educación · Madrid</small></div>
+          <div class="when"><span data-i18n="job1When">2025 — Presente</span><small data-i18n="job1Sector">Educación tecnológica · Madrid</small></div>
           <div>
-            <h3><span data-i18n="job1Role">Data &amp; Analytics Lead</span> · <span class="co">Tech Universidad</span></h3>
+            <h3><span data-i18n="job1Role">Data &amp; Analytics Lead</span> · <span class="co" data-i18n="job1Co">Empresa del sector educativo tecnológico</span></h3>
             <ul>
               <li data-i18n-html="job1a">Liderazgo <b>end-to-end</b> de productos de datos y BI integrando múltiples bases y fuentes corporativas, hasta su puesta en producción.</li>
-              <li data-i18n-html="job1b">Herramientas analíticas y dashboards para optimizar el <b>funnel comercial</b>, la distribución de leads y la conversión en canal web.</li>
-              <li data-i18n-html="job1c">Criterios analíticos y monitoreo de <b>CAPEX</b> desde Cost Management para optimizar costes y eficiencia financiera en IT.</li>
-              <li data-i18n-html="job1d">Explotación de <b>Google Search Console</b> (impresiones, clics, CTR, posición media) para generar insights accionables de crecimiento orgánico.</li>
+              <li data-i18n-html="job1b">Herramientas analíticas y dashboards dentro de una estrategia <b>data-driven</b> para seguir indicadores digitales clave: funnel comercial, captación y conversión en canales online.</li>
+              <li data-i18n-html="job1c">Analítica <b>FinOps</b>: monitoreo de <b>OPEX y CAPEX</b> para optimizar costes y eficiencia financiera en IT.</li>
+              <li data-i18n-html="job1d">Análisis de indicadores de <b>adquisición y crecimiento orgánico</b> (impresiones, clics, CTR, posición media) para generar insights accionables.</li>
               <li data-i18n-html="job1e">Coordinación transversal entre <b>tecnología, datos y negocio</b> para priorizar iniciativas de alto impacto y asegurar la adopción de soluciones analíticas e IA aplicada.</li>
             </ul>
-            <ul class="tags"><li>Power BI</li><li>SQL</li><li data-i18n="job1t1">Funnel y conversión</li><li>Cost Management</li><li data-i18n="job1t2">IA aplicada</li></ul>
+            <ul class="tags"><li>Power BI</li><li>SQL</li><li data-i18n="job1t1">Funnel y conversión</li><li>FinOps · OPEX/CAPEX</li><li data-i18n="job1t2">IA aplicada</li></ul>
           </div>
         </article>
         <article class="job">
@@ -488,7 +521,7 @@
     </div>
   </section>
 
-  <!-- CASE STUDIES: Entel + BancoEstado (Tech Universidad case intentionally not published) -->
+  <!-- CASE STUDIES: Entel + BancoEstado -->
   <section id="casos" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
@@ -703,16 +736,16 @@
 <script>
 var I18N = {
 es:{
-  brandSub:"Datos × Sociedad", portraitAlt:"Retrato de Yvers Caruzo", fullAlt:"Yvers Caruzo, retrato de cuerpo entero", navFusion:"La fusión", navMethod:"Método", navSkills:"Capacidades", navResearch:"Investigación",
+  brandSub:"Datos × Sociedad", menuBtn:"Menú", portraitAlt:"Retrato de Yvers Caruzo", fullAlt:"Yvers Caruzo, retrato de cuerpo entero", navFusion:"La fusión", navMethod:"Método", navSkills:"Capacidades", navResearch:"Investigación",
   navXp:"Trayectoria", ctaXp:"Mi trayectoria", chipAI:"IA aplicada",
   proof1:"Años liderando datos", proof2:"Tiempos de entrega · BancoEstado", proof3:"Sectores: educación · telecom · banca", proof4:"Español · Inglés B2 · Italiano B2",
   xpH2:'Trayectoria: productos de datos <span class="serif">en producción</span>',
   xpSub:"Más de 5 años traduciendo necesidades de negocio en productos analíticos escalables, coordinando negocio, tecnología y partners como Google, AWS, Microsoft y Vodafone.",
-  job1When:"2025 — Presente", job1Sector:"Educación · Madrid", job1Role:"Data & Analytics Lead",
+  job1When:"2025 — Presente", job1Sector:"Educación tecnológica · Madrid", job1Role:"Data & Analytics Lead", job1Co:"Empresa del sector educativo tecnológico",
   job1a:"Liderazgo <b>end-to-end</b> de productos de datos y BI integrando múltiples bases y fuentes corporativas, hasta su puesta en producción.",
-  job1b:"Herramientas analíticas y dashboards para optimizar el <b>funnel comercial</b>, la distribución de leads y la conversión en canal web.",
-  job1c:"Criterios analíticos y monitoreo de <b>CAPEX</b> desde Cost Management para optimizar costes y eficiencia financiera en IT.",
-  job1d:"Explotación de <b>Google Search Console</b> (impresiones, clics, CTR, posición media) para generar insights accionables de crecimiento orgánico.",
+  job1b:"Herramientas analíticas y dashboards dentro de una estrategia <b>data-driven</b> para seguir indicadores digitales clave: funnel comercial, captación y conversión en canales online.",
+  job1c:"Analítica <b>FinOps</b>: monitoreo de <b>OPEX y CAPEX</b> para optimizar costes y eficiencia financiera en IT.",
+  job1d:"Análisis de indicadores de <b>adquisición y crecimiento orgánico</b> (impresiones, clics, CTR, posición media) para generar insights accionables.",
   job1e:"Coordinación transversal entre <b>tecnología, datos y negocio</b> para priorizar iniciativas de alto impacto y asegurar la adopción de soluciones analíticas e IA aplicada.",
   job1t1:"Funnel y conversión", job1t2:"IA aplicada",
   job2Sector:"Telecomunicaciones · Chile", job2Role:"Data Product & Analytics Lead — Canales Digitales y E-commerce",
@@ -819,16 +852,16 @@ es:{
   ]
 },
 en:{
-  brandSub:"Data × Society", portraitAlt:"Portrait of Yvers Caruzo", fullAlt:"Yvers Caruzo, full-length portrait", navFusion:"The fusion", navMethod:"Method", navSkills:"Skills", navResearch:"Research",
+  brandSub:"Data × Society", menuBtn:"Menu", portraitAlt:"Portrait of Yvers Caruzo", fullAlt:"Yvers Caruzo, full-length portrait", navFusion:"The fusion", navMethod:"Method", navSkills:"Skills", navResearch:"Research",
   navXp:"Experience", ctaXp:"My experience", chipAI:"Applied AI",
   proof1:"Years leading data work", proof2:"Delivery times · BancoEstado", proof3:"Sectors: education · telecom · banking", proof4:"Spanish · English B2 · Italian B2",
   xpH2:'Experience: data products <span class="serif">in production</span>',
   xpSub:"5+ years turning business needs into scalable analytical products, coordinating business, technology and partners such as Google, AWS, Microsoft and Vodafone.",
-  job1When:"2025 — Present", job1Sector:"Education · Madrid", job1Role:"Data & Analytics Lead",
+  job1When:"2025 — Present", job1Sector:"Education technology · Madrid", job1Role:"Data & Analytics Lead", job1Co:"Education-technology company",
   job1a:"<b>End-to-end</b> leadership of data and BI products integrating multiple corporate databases and sources, through to production.",
-  job1b:"Analytical tools and dashboards to optimise the <b>sales funnel</b>, lead distribution and web-channel conversion.",
-  job1c:"Analytical criteria and <b>CAPEX</b> monitoring from Cost Management to optimise IT costs and financial efficiency.",
-  job1d:"<b>Google Search Console</b> analysis (impressions, clicks, CTR, average position) for actionable organic-growth insights.",
+  job1b:"Analytical tools and dashboards within a <b>data-driven</b> strategy to track key digital indicators: sales funnel, acquisition and online-channel conversion.",
+  job1c:"<b>FinOps</b> analytics: <b>OPEX and CAPEX</b> monitoring to optimise IT costs and financial efficiency.",
+  job1d:"Analysis of <b>acquisition and organic-growth</b> indicators (impressions, clicks, CTR, average position) for actionable insights.",
   job1e:"Cross-functional coordination across <b>technology, data and business</b> to prioritise high-impact initiatives and drive adoption of analytical and applied-AI solutions.",
   job1t1:"Funnel & conversion", job1t2:"Applied AI",
   job2Sector:"Telecommunications · Chile", job2Role:"Data Product & Analytics Lead — Digital Channels & E-commerce",
@@ -998,6 +1031,17 @@ function setLang(next){
   renderBars();
 }
 
+var menuBtn = document.getElementById("menuBtn");
+menuBtn.addEventListener("click", function(){
+  var open = document.querySelector("header.nav").classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+document.querySelectorAll("#navLinks a").forEach(function(a){
+  a.addEventListener("click", function(){
+    document.querySelector("header.nav").classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
 document.getElementById("btn-es").addEventListener("click", function(){ setLang("es"); });
 document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
 document.querySelectorAll("[data-lens]").forEach(function(b){
